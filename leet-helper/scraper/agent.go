@@ -1,4 +1,4 @@
-package scrapper
+package scraper
 
 import (
 	"bytes"
@@ -16,13 +16,18 @@ func NewAgent(apiKey string) *Agent {
 	return &Agent{APIKey: apiKey}
 }
 
-func (a *Agent) GetSolution(problem string) (string, error) {
+func (a *Agent) GetSolution(problem, language string) (string, error) {
 	url := "https://openrouter.ai/api/v1/chat/completions"
 
+	prompt := fmt.Sprintf("You must write code in %s programming language ONLY. Do not use Go, Python, Java, or any other language. The code must be written in %s. Problem: %s. Provide the complete solution with detailed comments.", language, language, problem)
+
+	fmt.Printf("DEBUG: Sending prompt with language: %s\n", language)
+	fmt.Printf("DEBUG: Prompt: %s\n", prompt)
+
 	payload := map[string]interface{}{
-		"model": "meta-llama/llama-3.1-8b-instruct:free",
+		"model": "anthropic/claude-3-haiku",
 		"messages": []map[string]string{
-			{"role": "user", "content": fmt.Sprintf("Write clean Go code to solve this LeetCode problem and explain each line/step with comments: %s", problem)},
+			{"role": "user", "content": prompt},
 		},
 		"max_tokens":  1000,
 		"temperature": 0.7,

@@ -7,15 +7,14 @@ import (
 	"strings"
 )
 
-func CreateProblemFile(name, content string) error {
-	// Sanitize the name to prevent path traversal
+func CreateProblemFile(name, content, language string) error {
 	safeName := strings.ReplaceAll(strings.ToLower(name), " ", "_")
-	// Remove any potentially dangerous characters
 	safeName = strings.ReplaceAll(safeName, "/", "_")
 	safeName = strings.ReplaceAll(safeName, "\\", "_")
 	safeName = strings.ReplaceAll(safeName, "..", "_")
+	language = strings.ToLower(language)
 
-	fileName := fmt.Sprintf("%s.go", safeName)
+	fileName := fmt.Sprintf("%s.%s", safeName, language)
 	path := filepath.Join(".", safeName)
 
 	err := os.MkdirAll(path, os.ModePerm)

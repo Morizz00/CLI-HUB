@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leet-Helper Web App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Leet-Helper</h1>
+        <p class="subtitle">
+            Generate LeetCode solutions in any programming language using AI
+        </p>
+        
+        <form id="solveForm">
+            <div class="form-group">
+                <label for="problem">Problem Name:</label>
+                <input type="text" id="problem" name="problem" placeholder="e.g., Two Sum, Valid Parentheses" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="language">Programming Language:</label>
+                <select id="language" name="language" required>
+                    <option value="go">Go</option>
+                    <option value="python">Python</option>
+                    <option value="javascript">JavaScript</option>
+                    <option value="java">Java</option>
+                    <option value="cpp">C++</option>
+                    <option value="rust">Rust</option>
+                    <option value="ruby">Ruby</option>
+                    <option value="swift">Swift</option>
+                    <option value="kotlin">Kotlin</option>
+                    <option value="php">PHP</option>
+                    <option value="typescript">TypeScript</option>
+                    <option value="scala">Scala</option>
+                    <option value="haskell">Haskell</option>
+                    <option value="ocaml">OCaml</option>
+                    <option value="erlang">Erlang</option>
+                    <option value="elixir">Elixir</option>
+                    <option value="clojure">Clojure</option>
+                    <option value="groovy">Groovy</option>
+                    <option value="dart">Dart</option>
+                </select>
+            </div>
+            
+            <button type="submit" id="submitBtn">Generate Solution</button>
+        </form>
+        
+        <div id="loading" class="loading" style="display: none;">
+            🤖 AI is generating your solution...
+        </div>
+        
+        <div id="result" style="display: none;"></div>
+        
+        <!-- Problem History Section -->
+        <div class="history-section" id="historySection">
+            <h3>Recent Problems</h3>
+            <p>Loading problem history...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
