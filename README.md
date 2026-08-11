@@ -1,7 +1,6 @@
 # CLI-HUB
 
-A collection of small Go CLI tools and companion web apps, plus a unified
-web interface for running them all from one place.
+A collection of small Go CLI tools.
 
 ## Tools
 
@@ -12,10 +11,7 @@ web interface for running them all from one place.
 | [git-commit-analyzer](git-commit-analyzer) | Analyzes a git repository's commit history. |
 | [go-reminder](go-reminder) | Schedules reminders with notifications. |
 | [go-stock-scraper](go-stock-scraper) | Fetches stock market data. |
-| [leet-helper](leet-helper) | Web app that generates LeetCode problem solutions in 19+ languages via AI (OpenRouter/Claude). |
-| [Quiz-App](Quiz-App) | Interactive quiz app — imports CSV quizzes, runs a timed quiz with scoring; CLI and web modes. |
 | [website-status-checker](website-status-checker) | Checks website availability/uptime. |
-| [cli-web-interface](cli-web-interface) | Web-based terminal that provides browser access to all of the above tools in one place. |
 
 Each tool is self-contained with its own `go.mod`. A couple also have
 their own `README.md` with usage instructions — check the tool's own

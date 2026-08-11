@@ -16,6 +16,11 @@ PLAN.md
 # mailchecker lives in its own repo now
 /mailchecker/
 
+# Web apps, not CLI tools — out of scope for this repo
+/Quiz-App/
+/cli-web-interface/
+/leet-helper/
+
 # Secrets — never commit these
 .apiConfig
 .env
