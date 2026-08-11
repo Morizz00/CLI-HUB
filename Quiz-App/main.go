@@ -50,37 +50,49 @@ func main() {
 }
 func runQuiz(problems []problem, timer int) {
 	correctAnswer := 0
-	tObj := time.NewTimer(time.Duration(timer) * time.Second)
-	ansC := make(chan string)
 	reader := bufio.NewReader(os.Stdin)
+	ansC := make(chan string, 1)
+
+	// A single, long-lived goroutine owns all reads from stdin. Spawning a
+	// fresh reader goroutine per problem (the old approach) let a
+	// still-blocked read from a timed-out problem race a new goroutine's
+	// read on the same bufio.Reader on the next iteration, and could
+	// deliver that stale answer into the following problem's select.
+	go func() {
+		for {
+			ans, err := reader.ReadString('\n')
+			if err != nil {
+				return
+			}
+			ansC <- strings.TrimSpace(ans)
+		}
+	}()
 
 problemLoop:
 	for i, p := range problems {
 		fmt.Printf("Problem %d: %s=", i+1, p.question)
 
-		go func() {
-			ans, err := reader.ReadString('\n')
-			if err != nil {
-				ansC <- ""
-				return
-			}
-			ans = strings.TrimSpace(ans)
-			ansC <- ans
-		}()
+		// Discard any answer left over from a previous, timed-out problem.
+		select {
+		case <-ansC:
+		default:
+		}
+
+		tObj := time.NewTimer(time.Duration(timer) * time.Second)
 		select {
 		case <-tObj.C:
 			fmt.Println("\nTime's up!")
 			break problemLoop
 		case iAns := <-ansC:
+			tObj.Stop()
 			if iAns == p.answer {
 				correctAnswer++
 			}
-			// Don't close channel here to avoid race condition
 		}
 	}
 	fmt.Printf("Your score is %d out of %d\n", correctAnswer, len(problems))
 	fmt.Printf("Press Enter to exit the quiz")
-	_, _ = reader.ReadString('\n')
+	<-ansC
 }
 func parseProblem(lines [][]string) []problem {
 	r := make([]problem, len(lines))
